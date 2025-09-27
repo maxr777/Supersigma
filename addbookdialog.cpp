@@ -6,6 +6,7 @@ AddBookDialog::AddBookDialog(QWidget *parent)
     , ui(new Ui::AddBookDialog)
 {
     ui->setupUi(this);
+    ui->addBookPriorityValueLabel->setText("0");
 }
 
 AddBookDialog::~AddBookDialog()

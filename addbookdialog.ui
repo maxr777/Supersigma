@@ -57,23 +57,33 @@
    <item>
     <widget class="QLabel" name="addBookPriorityLabel">
      <property name="text">
-      <string>Priority: </string>
+      <string>Priority </string>
      </property>
     </widget>
    </item>
    <item>
-    <widget class="QSlider" name="addBookPrioritySlider">
-     <property name="orientation">
-      <enum>Qt::Orientation::Horizontal</enum>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QLabel" name="addBookPriorityValueLabel">
-     <property name="text">
-      <string>TextLabel</string>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="priorityHorizontalLayout">
+     <item>
+      <widget class="QLabel" name="addBookPriorityValueLabel">
+       <property name="minimumSize">
+        <size>
+         <width>15</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSlider" name="addBookPrioritySlider">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
    <item>
     <spacer name="verticalSpacer">
