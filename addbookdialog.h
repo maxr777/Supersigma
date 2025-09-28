@@ -12,6 +12,10 @@ class AddBookDialog : public QDialog
     Q_OBJECT
 
 public:
+    QString bookTitle;
+    QString bookAddress;
+    int bookPriority;
+
     explicit AddBookDialog(QWidget *parent = nullptr);
     ~AddBookDialog();
 

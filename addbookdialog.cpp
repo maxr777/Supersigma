@@ -16,7 +16,9 @@ AddBookDialog::~AddBookDialog()
 
 void AddBookDialog::on_addBookButtonBox_accepted()
 {
-
+    bookTitle = ui->addBookTitleInputField->toPlainText();
+    bookAddress = ui->addBookAddressInputField->toPlainText();
+    bookPriority = ui->addBookPrioritySlider->value();
 }
 
 

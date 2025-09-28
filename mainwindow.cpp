@@ -88,7 +88,7 @@ void MainWindow::on_addBookButton_clicked()
 {
     AddBookDialog dialog(this);
     if(dialog.exec() == QDialog::Accepted){
-        // get the data and save to db
+        database.addBook(dialog.bookTitle, dialog.bookAddress, dialog.bookPriority);
     }
 }
 

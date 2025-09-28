@@ -16,6 +16,7 @@ public:
     ~DatabaseManager();
 
     bool initialize(const QString &path);
+    bool addBook(const QString &title, const QString &address, const int priority);
     void close();
 };
 

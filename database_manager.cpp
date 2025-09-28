@@ -1,4 +1,5 @@
 #include "database_manager.h"
+#include <QDateTime>
 
 DatabaseManager::DatabaseManager()
 {
@@ -134,6 +135,33 @@ bool DatabaseManager::initialize(const QString &path)
     }
 
     qDebug() << "All tables created successfully";
+
+    return true;
+}
+
+bool DatabaseManager::addBook(const QString &title, const QString &address, const int priority){
+    QSqlQuery query(m_database);
+
+    query.prepare(R"(
+        INSERT INTO books (title, address, priority, created_time, next_review)
+        VALUES (?, ?, ?, ?, ?)
+    )");
+
+    query.addBindValue(title);
+    query.addBindValue(address);
+    query.addBindValue(priority);
+
+    qint64 currentTime = QDateTime::currentSecsSinceEpoch();
+
+    query.addBindValue(currentTime);
+    query.addBindValue(currentTime + 86400); // add a day
+
+    if (!query.exec()) {
+        qDebug() << "Failed to add a book:" << query.lastError().text();
+        return false;
+    }
+
+    // TODO: book_history gets first inserted into on first review
 
     return true;
 }
